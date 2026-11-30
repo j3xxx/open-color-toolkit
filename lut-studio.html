@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101114">
-<title>OpenColor | Film Emulation Studio</title>
+<title>OpenColor | Film Emulation Studio 4.0</title>
 <style>
-:root {
-  --bg:#101114;--panel:#191b20;--text:#f4f4f5;
-  --muted:#92949e;--accent:#d5ad78;--border:#30323a;
+:root{
+ --bg:#101114;--panel:#191b20;--text:#f4f4f5;
+ --muted:#92949e;--accent:#d5ad78;--border:#30323a;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;padding:22px 15px 50px;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding:22px 15px 50px;
 }
 main{max-width:1000px;margin:auto}
 header{margin-bottom:25px}
@@ -23,289 +23,241 @@ h1{font-size:clamp(30px,6vw,47px);margin:12px 0 8px}
 h2{font-size:17px;margin:0 0 16px}
 p{color:var(--muted);line-height:1.6}
 .section{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:19px;margin:17px 0;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:19px;margin:17px 0;
 }
 .eyebrow{
-  font-size:10px;color:var(--accent);letter-spacing:2px;
-  margin-bottom:9px;font-weight:bold;
+ font-size:10px;color:var(--accent);letter-spacing:2px;
+ margin-bottom:9px;font-weight:bold;
 }
 .presets{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
-  gap:9px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:9px;
 }
 .preset{
-  background:#22242b;color:white;border:1px solid var(--border);
-  border-radius:10px;padding:13px 11px;text-align:left;
-  min-height:75px;cursor:pointer;
+ background:#22242b;color:white;border:1px solid var(--border);
+ border-radius:10px;padding:13px 11px;text-align:left;
+ min-height:75px;cursor:pointer;
 }
 .preset.active{border-color:var(--accent);background:#30291f}
 .preset strong{display:block;font-size:12px}
 .preset span{display:block;color:var(--muted);font-size:10px;margin-top:6px}
 .preview{
-  min-height:190px;background:#08090b;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-.compare-control{
-  margin-top:18px;
-  padding:12px;
-  background:#22242b;
-  border-radius:10px;
+ position:relative;min-height:190px;background:#08090b;
+ border-radius:12px;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
 }
-.compare-control label{
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  margin-bottom:10px;
+.preview canvas{
+ display:block;width:100%;height:auto;max-height:540px;
+ object-fit:contain;
 }
-.compare-control input{
-  width:100%;
-  accent-color:var(--accent);
+#originalCanvas{
+ position:absolute;inset:0;
 }
-canvas{display:block;width:100%;height:auto;max-height:540px;object-fit:contain}
+#gradedCanvas{
+ position:relative;
+ clip-path:inset(0 0 0 50%);
+}
+.divider-line{
+ position:absolute;top:0;bottom:0;left:50%;
+ width:2px;background:white;pointer-events:none;
+ box-shadow:0 0 8px #000;
+}
+.divider-handle{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ width:35px;height:35px;border-radius:50%;
+ background:white;color:#111;display:flex;
+ align-items:center;justify-content:center;
+ font-size:17px;font-weight:bold;
+ box-shadow:0 2px 10px #0008;
+ pointer-events:none;
+}
+.compare{
+ margin-top:16px;padding:13px;background:#22242b;
+ border-radius:10px;
+}
+.compare label{
+ display:flex;justify-content:space-between;
+ font-size:12px;margin-bottom:10px;
+}
+.compare input{width:100%;accent-color:var(--accent)}
+.labels{
+ display:flex;justify-content:space-between;
+ font-size:10px;color:var(--muted);
+ margin-top:8px;
+}
 .upload{
-  display:block;border:1px dashed #666;padding:19px;text-align:center;
-  border-radius:11px;color:var(--accent);cursor:pointer;margin-bottom:14px;
+ display:block;border:1px dashed #666;padding:19px;
+ text-align:center;border-radius:11px;color:var(--accent);
+ cursor:pointer;margin-bottom:14px;
 }
 input[type=file]{display:none}
 .control{margin:20px 0}
 .control label{
-  display:flex;justify-content:space-between;gap:10px;
-  font-size:13px;margin-bottom:10px;
+ display:flex;justify-content:space-between;gap:10px;
+ font-size:13px;margin-bottom:10px;
 }
 input[type=range]{width:100%;accent-color:var(--accent)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 button.action{
-  background:var(--accent);color:#151515;border:0;border-radius:9px;
-  padding:13px 16px;font-weight:bold;cursor:pointer;
+ background:var(--accent);color:#151515;border:0;
+ border-radius:9px;padding:13px 16px;font-weight:bold;cursor:pointer;
 }
-button.secondary{
-  background:#292b32;color:white;border:1px solid var(--border);
-}
+button.secondary{background:#292b32;color:white;border:1px solid var(--border)}
 select{
-  background:#25272e;color:white;padding:13px;border:1px solid var(--border);
-  border-radius:9px;width:100%;
+ background:#25272e;color:white;padding:13px;
+ border:1px solid var(--border);border-radius:9px;width:100%;
 }
 small{color:var(--muted);line-height:1.6;display:block}
 .status{color:var(--accent);font-size:12px;margin-top:12px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:32px}
-@media(max-width:450px){.section{padding:15px}.presets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){
+ .section{padding:15px}
+ .presets{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="logo">OPENCOLOR TOOLKIT / 03.1</div>
-  <h1>Film Emulation Studio.</h1>
-  <p>Explore film-inspired colour, shape your look and export custom 3D LUTs for your editing workflow.</p>
+ <div class="logo">OPENCOLOR TOOLKIT / 04.0</div>
+ <h1>Film Emulation Studio.</h1>
+ <p>A creative colour-grading studio. Explore film-inspired looks, fine-tune your image and export custom 3D LUTs.</p>
 </header>
 
 <section class="section">
-  <div class="eyebrow">01 / FILM COLLECTION</div>
-  <h2>Film-inspired stocks</h2>
-  <div class="presets" id="filmPresets"></div>
+ <div class="eyebrow">01 / FILM COLLECTION</div>
+ <h2>Film-inspired stocks</h2>
+ <div class="presets" id="filmPresets"></div>
 </section>
 
 <section class="section">
-  <div class="eyebrow">02 / CINEMATIC COLLECTION</div>
-  <h2>Creative colour looks</h2>
-  <div class="presets" id="creativePresets"></div>
+ <div class="eyebrow">02 / CINEMATIC COLLECTION</div>
+ <h2>Creative colour looks</h2>
+ <div class="presets" id="creativePresets"></div>
 </section>
 
 <section class="section">
-  <div class="eyebrow">03 / IMAGE MONITOR</div>
-  <h2>Preview your footage</h2>
-  <label class="upload" for="imageInput">＋ Upload a photo to preview your grade</label>
-  <input type="file" id="imageInput" accept="image/*">
-  <div class="preview" id="preview">
-    <p>Upload an image to see your film look</p>
-  </div>
-  <div class="compare-control">
+ <div class="eyebrow">03 / PRO IMAGE MONITOR</div>
+ <h2>Before & after comparison</h2>
+ <label class="upload" for="imageInput">＋ Upload a photo to preview your grade</label>
+ <input type="file" id="imageInput" accept="image/*">
+
+ <div class="preview" id="preview">
+  <p>Upload an image to begin grading</p>
+ </div>
+
+ <div class="compare">
   <label>
-    <span>BEFORE / AFTER COMPARISON</span>
-    <span id="compareValue">50%</span>
+   <span>ORIGINAL / GRADED</span>
+   <span id="compareValue">50%</span>
   </label>
   <input type="range" id="compare" min="0" max="100" value="50">
-  <small>Move the slider to compare original and graded colour.</small>
-</div>
-  <small>Images are processed locally in your browser and are not uploaded.</small>
-  <div class="actions">
-    <button class="action secondary" id="toggle">Show original</button>
+  <div class="labels">
+   <span>ORIGINAL</span>
+   <span>GRADED</span>
   </div>
-  <div class="status" id="status">No image loaded</div>
+ </div>
+
+ <small>Drag the slider to compare your original image with your grade. Processing stays on your device.</small>
+ <div class="actions">
+  <button class="action secondary" id="toggle">Show original</button>
+ </div>
+ <div class="status" id="status">No image loaded</div>
 </section>
 
 <section class="section">
-  <div class="eyebrow">04 / COLOUR CONTROLS</div>
-  <h2>Fine-tune your look</h2>
+ <div class="eyebrow">04 / COLOUR CONTROLS</div>
+ <h2>Fine-tune your look</h2>
 
-  <div class="control">
-    <label>Intensity <span id="intensityValue">100%</span></label>
-    <input id="intensity" type="range" min="0" max="100" value="100">
-  </div>
-  <div class="control">
-    <label>Contrast <span id="contrastValue">100%</span></label>
-    <input id="contrast" type="range" min="50" max="150" value="100">
-  </div>
-  <div class="control">
-    <label>Saturation <span id="saturationValue">100%</span></label>
-    <input id="saturation" type="range" min="0" max="200" value="100">
-  </div>
-  <div class="control">
-    <label>Warmth <span id="warmthValue">0</span></label>
-    <input id="warmth" type="range" min="-40" max="40" value="0">
-  </div>
-  <div class="control">
-    <label>Highlights <span id="highlightsValue">0</span></label>
-    <input id="highlights" type="range" min="-50" max="50" value="0">
-  </div>
-  <div class="control">
-    <label>Shadows <span id="shadowsValue">0</span></label>
-    <input id="shadows" type="range" min="-50" max="50" value="0">
-  </div>
-  <div class="control">
-    <label>Film grain <span id="grainValue">0</span></label>
-    <input id="grain" type="range" min="0" max="40" value="0">
-  </div>
-  <small>Grain is a preview effect. Standard .cube LUT files cannot store film grain.</small>
-  <div class="actions">
-    <button class="action secondary" id="reset">Reset adjustments</button>
-  </div>
+ <div class="control">
+  <label>Intensity <span id="intensityValue">100%</span></label>
+  <input id="intensity" type="range" min="0" max="100" value="100">
+ </div>
+ <div class="control">
+  <label>Contrast <span id="contrastValue">100%</span></label>
+  <input id="contrast" type="range" min="50" max="150" value="100">
+ </div>
+ <div class="control">
+  <label>Saturation <span id="saturationValue">100%</span></label>
+  <input id="saturation" type="range" min="0" max="200" value="100">
+ </div>
+ <div class="control">
+  <label>Warmth <span id="warmthValue">0</span></label>
+  <input id="warmth" type="range" min="-40" max="40" value="0">
+ </div>
+ <div class="control">
+  <label>Highlights <span id="highlightsValue">0</span></label>
+  <input id="highlights" type="range" min="-50" max="50" value="0">
+ </div>
+ <div class="control">
+  <label>Shadows <span id="shadowsValue">0</span></label>
+  <input id="shadows" type="range" min="-50" max="50" value="0">
+ </div>
+ <div class="control">
+  <label>Film grain <span id="grainValue">0</span></label>
+  <input id="grain" type="range" min="0" max="40" value="0">
+ </div>
+
+ <small>Film grain is a preview effect. Standard .cube LUTs cannot store grain.</small>
+ <div class="actions">
+  <button class="action secondary" id="reset">Reset adjustments</button>
+ </div>
 </section>
 
 <section class="section">
-  <div class="eyebrow">05 / LUT EXPORT</div>
-  <h2>Export your colour transformation</h2>
-  <p>Your selected preset and colour adjustments will be encoded into the exported 3D LUT.</p>
-  <label class="control">
-    <span style="display:block;font-size:13px;margin-bottom:10px">LUT resolution</span>
-    <select id="quality">
-      <option value="17">17 × 17 × 17 — Smaller file</option>
-      <option value="33" selected>33 × 33 × 33 — Recommended</option>
-      <option value="65">65 × 65 × 65 — High quality</option>
-    </select>
-  </label>
-  <div class="actions">
-    <button class="action" id="download">Download .CUBE LUT</button>
-  </div>
-  <div class="status" id="exportStatus"></div>
-  <small>Exposure, white balance, grain, masks and image-specific corrections are not included in the LUT. Apply the LUT to suitable footage and adjust exposure and white balance separately.</small>
+ <div class="eyebrow">05 / LUT EXPORT</div>
+ <h2>Export your colour transformation</h2>
+ <p>Your selected look and colour adjustments will be encoded into the exported 3D LUT.</p>
+ <label class="control">
+  <span style="display:block;font-size:13px;margin-bottom:10px">LUT resolution</span>
+  <select id="quality">
+   <option value="17">17 × 17 × 17 — Smaller file</option>
+   <option value="33" selected>33 × 33 × 33 — Recommended</option>
+   <option value="65">65 × 65 × 65 — High quality</option>
+  </select>
+ </label>
+ <div class="actions">
+  <button class="action" id="download">Download .CUBE LUT</button>
+ </div>
+ <div class="status" id="exportStatus"></div>
+ <small>Grain and image-specific corrections are not included in LUT files. Apply the LUT to suitable footage and adjust exposure and white balance separately.</small>
 </section>
 
 <footer>OPENCOLOR TOOLKIT · MADE FOR CREATORS</footer>
 </main>
 
 <script>
-const films = [
- {
-  name:"Portra 400",
-  desc:"Soft warm portrait tones",
-  shadow:[0.018,0.008,-0.008],
-  mid:[0.035,0.018,0.002],
-  high:[0.055,0.032,0.012],
-  contrast:0.94,sat:0.88,warm:4,roll:0.10,fade:0.018
- },
- {
-  name:"Ektar 100",
-  desc:"Vivid landscape colour",
-  shadow:[-0.005,0.006,0.015],
-  mid:[0.012,0.012,0.002],
-  high:[0.018,0.012,0.005],
-  contrast:1.12,sat:1.18,warm:1,roll:0.035,fade:0
- },
- {
-  name:"Classic Chrome",
-  desc:"Muted documentary feel",
-  shadow:[0.005,0.012,0.025],
-  mid:[0.008,0.012,0.015],
-  high:[0.025,0.020,0.010],
-  contrast:1.06,sat:0.72,warm:-2,roll:0.075,fade:0.015
- },
- {
-  name:"Classic Negative",
-  desc:"Nostalgic warm shadows",
-  shadow:[0.025,0.012,-0.018],
-  mid:[0.020,0.005,-0.008],
-  high:[0.025,0.012,-0.008],
-  contrast:1.05,sat:0.94,warm:5,roll:0.10,fade:0.025
- },
- {
-  name:"Vision3 250D",
-  desc:"Natural cinematic daylight",
-  shadow:[-0.005,0.006,0.012],
-  mid:[0.008,0.012,0.010],
-  high:[0.025,0.020,0.012],
-  contrast:0.96,sat:0.94,warm:2,roll:0.16,fade:0.012
- }
+const films=[
+ {name:"Portra 400",desc:"Soft warm portrait tones",shadow:[.018,.008,-.008],mid:[.035,.018,.002],high:[.055,.032,.012],contrast:.94,sat:.88,warm:4,roll:.10,fade:.018},
+ {name:"Ektar 100",desc:"Vivid landscape colour",shadow:[-.005,.006,.015],mid:[.012,.012,.002],high:[.018,.012,.005],contrast:1.12,sat:1.18,warm:1,roll:.035,fade:0},
+ {name:"Classic Chrome",desc:"Muted documentary feel",shadow:[.005,.012,.025],mid:[.008,.012,.015],high:[.025,.020,.010],contrast:1.06,sat:.72,warm:-2,roll:.075,fade:.015},
+ {name:"Classic Negative",desc:"Nostalgic warm shadows",shadow:[.025,.012,-.018],mid:[.020,.005,-.008],high:[.025,.012,-.008],contrast:1.05,sat:.94,warm:5,roll:.10,fade:.025},
+ {name:"Vision3 250D",desc:"Natural cinematic daylight",shadow:[-.005,.006,.012],mid:[.008,.012,.010],high:[.025,.020,.012],contrast:.96,sat:.94,warm:2,roll:.16,fade:.012}
 ];
 
-const creative = [
- {
-  name:"Moody Teal",
-  desc:"Cool cinematic shadows",
-  shadow:[-0.035,0.025,0.075],
-  mid:[-0.012,0.010,0.020],
-  high:[0.005,0.012,0.025],
-  contrast:1.08,sat:0.90,warm:-5,roll:0.06,fade:0
- },
- {
-  name:"Golden Sunset",
-  desc:"Warm golden highlights",
-  shadow:[0.015,0.002,-0.025],
-  mid:[0.035,0.012,-0.018],
-  high:[0.065,0.035,-0.035],
-  contrast:1.08,sat:1.12,warm:12,roll:0.09,fade:0
- },
- {
-  name:"Vintage Film",
-  desc:"Soft nostalgic atmosphere",
-  shadow:[0.025,0.012,-0.012],
-  mid:[0.035,0.018,-0.008],
-  high:[0.035,0.025,0.005],
-  contrast:0.90,sat:0.78,warm:5,roll:0.12,fade:0.035
- },
- {
-  name:"Forest Mood",
-  desc:"Earthy green atmosphere",
-  shadow:[-0.012,0.025,0.005],
-  mid:[-0.005,0.025,0.005],
-  high:[0.010,0.020,0.005],
-  contrast:1.10,sat:0.92,warm:-2,roll:0.07,fade:0
- },
- {
-  name:"Cold Arctic",
-  desc:"Cool icy blue tones",
-  shadow:[-0.025,0.015,0.065],
-  mid:[-0.010,0.010,0.035],
-  high:[0.005,0.015,0.045],
-  contrast:1.12,sat:0.90,warm:-13,roll:0.07,fade:0
- },
- {
-  name:"Desert Dust",
-  desc:"Muted earthy colours",
-  shadow:[0.025,0.008,-0.025],
-  mid:[0.040,0.018,-0.030],
-  high:[0.045,0.025,-0.025],
-  contrast:0.98,sat:0.78,warm:10,roll:0.11,fade:0.025
- },
- {
-  name:"Clean Cinema",
-  desc:"Balanced film contrast",
-  shadow:[0,0,0],
-  mid:[0,0,0],
-  high:[0,0,0],
-  contrast:1.12,sat:1.04,warm:0,roll:0.08,fade:0
- }
+const creative=[
+ {name:"Moody Teal",desc:"Cool cinematic shadows",shadow:[-.035,.025,.075],mid:[-.012,.010,.020],high:[.005,.012,.025],contrast:1.08,sat:.90,warm:-5,roll:.06,fade:0},
+ {name:"Golden Sunset",desc:"Warm golden highlights",shadow:[.015,.002,-.025],mid:[.035,.012,-.018],high:[.065,.035,-.035],contrast:1.08,sat:1.12,warm:12,roll:.09,fade:0},
+ {name:"Vintage Film",desc:"Soft nostalgic atmosphere",shadow:[.025,.012,-.012],mid:[.035,.018,-.008],high:[.035,.025,.005],contrast:.90,sat:.78,warm:5,roll:.12,fade:.035},
+ {name:"Forest Mood",desc:"Earthy green atmosphere",shadow:[-.012,.025,.005],mid:[-.005,.025,.005],high:[.010,.020,.005],contrast:1.10,sat:.92,warm:-2,roll:.07,fade:0},
+ {name:"Cold Arctic",desc:"Cool icy blue tones",shadow:[-.025,.015,.065],mid:[-.010,.010,.035],high:[.005,.015,.045],contrast:1.12,sat:.90,warm:-13,roll:.07,fade:0},
+ {name:"Desert Dust",desc:"Muted earthy colours",shadow:[.025,.008,-.025],mid:[.040,.018,-.030],high:[.045,.025,-.025],contrast:.98,sat:.78,warm:10,roll:.11,fade:.025},
+ {name:"Clean Cinema",desc:"Balanced film contrast",shadow:[0,0,0],mid:[0,0,0],high:[0,0,0],contrast:1.12,sat:1.04,warm:0,roll:.08,fade:0}
 ];
 
 let selected=films[0];
 let originalData=null;
 let showingOriginal=false;
-let imageURL=null;
 let grainSeed=12345;
+let imageURL=null;
 
 const $=id=>document.getElementById(id);
-const canvas=document.createElement("canvas");
-const ctx=canvas.getContext("2d",{willReadFrequently:true});
+const originalCanvas=document.createElement("canvas");
+const gradedCanvas=document.createElement("canvas");
+const originalCtx=originalCanvas.getContext("2d");
+const gradedCtx=gradedCanvas.getContext("2d",{willReadFrequently:true});
 const preview=$("preview");
 
 function makePresets(items,container){
@@ -337,7 +289,6 @@ function getSettings(){
   shadows:+$("shadows").value/100
  };
 }
-
 function clamp(v){return Math.max(0,Math.min(1,v));}
 function smooth(a,b,x){
  const t=clamp((x-a)/(b-a));
@@ -349,55 +300,49 @@ function transform(rgb,p){
  let [r,g,b]=rgb;
  const lum=.2126*r+.7152*g+.0722*b;
 
- // Saturation
  const gray=lum;
  r=gray+(r-gray)*p.saturation;
  g=gray+(g-gray)*p.saturation;
  b=gray+(b-gray)*p.saturation;
 
- // Contrast around middle gray
  r=(r-.5)*p.contrast+.5;
  g=(g-.5)*p.contrast+.5;
  b=(b-.5)*p.contrast+.5;
 
- // Tonal regions
  const l=clamp(lum);
- const shadowWeight=1-smooth(.08,.65,l);
- const highlightWeight=smooth(.38,.95,l);
- const midWeight=1-Math.max(shadowWeight,highlightWeight);
+ const sw=1-smooth(.08,.65,l);
+ const hw=smooth(.38,.95,l);
+ const mw=1-Math.max(sw,hw);
 
  const curve=[
-  selected.shadow[0]*shadowWeight+selected.mid[0]*midWeight+selected.high[0]*highlightWeight,
-  selected.shadow[1]*shadowWeight+selected.mid[1]*midWeight+selected.high[1]*highlightWeight,
-  selected.shadow[2]*shadowWeight+selected.mid[2]*midWeight+selected.high[2]*highlightWeight
+  selected.shadow[0]*sw+selected.mid[0]*mw+selected.high[0]*hw,
+  selected.shadow[1]*sw+selected.mid[1]*mw+selected.high[1]*hw,
+  selected.shadow[2]*sw+selected.mid[2]*mw+selected.high[2]*hw
  ];
-
  r+=curve[0];g+=curve[1];b+=curve[2];
 
- // Warmth
  r+=p.warmth/255;
  b-=p.warmth/255;
 
- // Highlight and shadow controls
- const hw=smooth(.35,.95,l);
- const sw=1-smooth(.05,.55,l);
- r+=p.highlights*.12*hw;
- g+=p.highlights*.12*hw;
- b+=p.highlights*.12*hw;
+ const highlightWeight=smooth(.35,.95,l);
+ const shadowWeight=1-smooth(.05,.55,l);
 
- r+=p.shadows*.12*sw;
- g+=p.shadows*.12*sw;
- b+=p.shadows*.12*sw;
+ r+=p.highlights*.12*highlightWeight;
+ g+=p.highlights*.12*highlightWeight;
+ b+=p.highlights*.12*highlightWeight;
 
- // Film-like highlight compression
+ r+=p.shadows*.12*shadowWeight;
+ g+=p.shadows*.12*shadowWeight;
+ b+=p.shadows*.12*shadowWeight;
+
  const roll=selected.roll;
  if(roll>0){
-  r=r>0.65?0.65+(1-Math.exp(-(r-.65)*(1+roll*12)))/(1+roll*12):r;
-  g=g>0.65?0.65+(1-Math.exp(-(g-.65)*(1+roll*12)))/(1+roll*12):g;
-  b=b>0.65?0.65+(1-Math.exp(-(b-.65)*(1+roll*12)))/(1+roll*12):b;
+  const k=1+roll*12;
+  r=r>.65?.65+(1-Math.exp(-(r-.65)*k))/k:r;
+  g=g>.65?.65+(1-Math.exp(-(g-.65)*k))/k:g;
+  b=b>.65?.65+(1-Math.exp(-(b-.65)*k))/k:b;
  }
 
- // Gentle black lift for film character
  const fade=selected.fade;
  r+=fade*(1-r);
  g+=fade*(1-g);
@@ -418,38 +363,76 @@ function grainNoise(x,y){
 
 function render(){
  const p=getSettings();
+
  ["intensity","contrast","saturation","warmth","highlights","shadows","grain"].forEach(id=>{
-  $(id+"Value").textContent=$(id).value+(["intensity","contrast","saturation"].includes(id)?"%":"");
+  $(id+"Value").textContent=$(id).value+
+   (["intensity","contrast","saturation"].includes(id)?"%":"");
  });
 
  if(!originalData)return;
 
  const w=originalData.width,h=originalData.height;
  const data=new Uint8ClampedArray(originalData.data);
+ const grain=+$("grain").value;
+ const scale=Math.max(1,Math.round(Math.max(w,h)/1200));
 
  if(!showingOriginal){
-  const grain=+$("grain").value;
-  const scale=Math.max(1,Math.round(Math.max(w,h)/1200));
-  const split=+$("compare").value/100;
-   for(let y=0;y<h;y++){
+  for(let y=0;y<h;y++){
    for(let x=0;x<w;x++){
-    if(x<Math.floor(w*split))continue;
     const i=(y*w+x)*4;
     const out=transform([
      data[i]/255,data[i+1]/255,data[i+2]/255
     ],p);
-    let noise=grain?grainNoise(Math.floor(x/scale),Math.floor(y/scale))*grain/255:0;
+    const noise=grain?grainNoise(Math.floor(x/scale),Math.floor(y/scale))*grain/255:0;
     data[i]=clamp(out[0]+noise)*255;
     data[i+1]=clamp(out[1]+noise)*255;
     data[i+2]=clamp(out[2]+noise)*255;
    }
   }
  }
- ctx.putImageData(new ImageData(data,w,h),0,0);
- preview.innerHTML="";
- preview.appendChild(canvas);
+
+ gradedCtx.putImageData(new ImageData(data,w,h),0,0);
+
+ const split=+$("compare").value;
+ $("compareValue").textContent=split+"%";
+
+ const originalElement=$("originalCanvas");
+ const gradedElement=$("gradedCanvas");
+ if(originalElement)originalElement.style.display=showingOriginal?"block":"block";
+ if(gradedElement){
+  gradedElement.style.display=showingOriginal?"none":"block";
+  gradedElement.style.clipPath="inset(0 0 0 "+split+"%)";
+ }
+ const line=$("dividerLine");
+ const handle=$("dividerHandle");
+ if(line)line.style.left=split+"%";
+ if(handle)handle.style.left=split+"%";
+
  $("toggle").textContent=showingOriginal?"Show graded":"Show original";
  $("status").textContent="Preview ready · "+selected.name;
+}
+
+function setupPreview(){
+ preview.innerHTML="";
+ originalCanvas.id="originalCanvas";
+ gradedCanvas.id="gradedCanvas";
+ originalCanvas.style.width="100%";
+ gradedCanvas.style.width="100%";
+ originalCanvas.style.height="auto";
+ gradedCanvas.style.height="auto";
+ preview.appendChild(originalCanvas);
+ preview.appendChild(gradedCanvas);
+
+ const line=document.createElement("div");
+ line.className="divider-line";
+ line.id="dividerLine";
+ preview.appendChild(line);
+
+ const handle=document.createElement("div");
+ handle.className="divider-handle";
+ handle.id="dividerHandle";
+ handle.textContent="↔";
+ preview.appendChild(handle);
 }
 
 $("imageInput").addEventListener("change",e=>{
@@ -465,22 +448,29 @@ $("imageInput").addEventListener("change",e=>{
  img.onload=()=>{
   const max=1400;
   const scale=Math.min(1,max/Math.max(img.width,img.height));
-  canvas.width=Math.round(img.width*scale);
-  canvas.height=Math.round(img.height*scale);
-  ctx.drawImage(img,0,0,canvas.width,canvas.height);
-  originalData=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const w=Math.round(img.width*scale);
+  const h=Math.round(img.height*scale);
+
+  originalCanvas.width=gradedCanvas.width=w;
+  originalCanvas.height=gradedCanvas.height=h;
+  originalCtx.drawImage(img,0,0,w,h);
+  originalData=originalCtx.getImageData(0,0,w,h);
+
   showingOriginal=false;
+  $("compare").value=50;
+  setupPreview();
   render();
  };
  img.onerror=()=>{$("status").textContent="Could not load this image.";};
  img.src=imageURL;
 });
 
-  $("compare").addEventListener("input",()=>{
-  $("compareValue").textContent=$("compare").value+"%";
-  showingOriginal=false;
-  render();
+$("compare").addEventListener("input",()=>{
+ $("compareValue").textContent=$("compare").value+"%";
+ if(showingOriginal)showingOriginal=false;
+ render();
 });
+
 ["intensity","contrast","saturation","warmth","highlights","shadows","grain"].forEach(id=>{
  $(id).addEventListener("input",()=>{
   showingOriginal=false;
@@ -513,10 +503,9 @@ $("download").onclick=()=>{
  button.disabled=true;
  $("exportStatus").textContent="Generating your LUT…";
 
- // Yield to the browser before the calculation starts
  setTimeout(()=>{
   try{
-   let output="# OpenColor Toolkit 3.1 - Film Emulation Studio\n";
+   let output="# OpenColor Toolkit 4.0 - Film Emulation Studio\n";
    output+="# Look: "+selected.name+"\n";
    output+="# Film-inspired creative approximation\n";
    output+="TITLE \""+selected.name.replaceAll('"',"'")+"\"\n";
@@ -524,7 +513,6 @@ $("download").onclick=()=>{
    output+="DOMAIN_MIN 0.0 0.0 0.0\n";
    output+="DOMAIN_MAX 1.0 1.0 1.0\n";
 
-   // Red changes fastest, then green, then blue
    for(let blue=0;blue<size;blue++){
     for(let green=0;green<size;green++){
      for(let red=0;red<size;red++){
