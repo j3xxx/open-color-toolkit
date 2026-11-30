@@ -6,893 +6,1012 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101114">
 <title>OpenColor Studio 4.1</title>
+
 <style>
-:root {
+:root{
   --bg:#101114;
   --panel:#191b20;
-  --panel2:#20232a;
+  --panel2:#202229;
   --text:#f4f4f5;
-  --muted:#9297a2;
-  --accent:#d6b779;
-  --border:#30333b;
-  --radius:14px;
+  --muted:#92949d;
+  --line:#30323a;
+  --accent:#d5a66c;
+  --accent2:#f0c995;
+  --radius:15px;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-button,input,select {font:inherit}
-button {
-  cursor:pointer;
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:var(--text);
-  border-radius:9px;
-  padding:10px 14px;
+button,input{font:inherit}
+button{cursor:pointer}
+.app{
+  width:min(1250px,100%);
+  margin:auto;
+  padding:25px 20px 0;
 }
-button:hover {border-color:var(--accent)}
-button.active,.primary {
-  background:var(--accent);
-  color:#171717;
-  border-color:var(--accent);
-  font-weight:700;
-}
-header {
-  padding:22px 5%;
-  border-bottom:1px solid var(--border);
+header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:16px;
+  gap:15px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line);
 }
-.logo {font-size:18px;font-weight:800;letter-spacing:2px}
-.logo span {color:var(--accent)}
-.version {
+.brand{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.brand span{color:var(--accent)}
+.version{
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   letter-spacing:2px;
   margin-top:5px;
 }
-main {
-  width:min(1450px,94%);
-  margin:28px auto 70px;
+.header-tag{
+  color:var(--accent);
+  font-size:10px;
+  letter-spacing:2px;
 }
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
+.intro{padding:25px 0 18px}
+.intro h1{
+  font-size:clamp(25px,5vw,39px);
+  margin:0 0 8px;
+  letter-spacing:-1.3px;
 }
-h1 {font-size:26px;margin:0 0 6px}
-.subtitle {font-size:13px;color:var(--muted)}
-.upload-area {
-  background:var(--panel);
-  border:1px dashed #555965;
-  padding:18px;
-  border-radius:var(--radius);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:20px;
+.intro p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
 }
-.upload-area p {margin:0;color:var(--muted);font-size:13px}
-input[type=file] {display:none}
-.layout {
+.layout{
   display:grid;
-  grid-template-columns:minmax(0,1.65fr) minmax(300px,0.85fr);
-  gap:20px;
+  grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);
+  gap:18px;
   align-items:start;
 }
-.panel {
+.panel{
   background:var(--panel);
-  border:1px solid var(--border);
+  border:1px solid var(--line);
   border-radius:var(--radius);
   padding:17px;
-  margin-bottom:17px;
+  margin-bottom:16px;
 }
-.panel-title {
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.section-title h2{
   font-size:12px;
   letter-spacing:1.5px;
-  font-weight:800;
-  color:var(--accent);
   text-transform:uppercase;
-  margin-bottom:15px;
+  margin:0;
 }
-.preview {
-  background:#08090b;
-  border-radius:10px;
-  overflow:hidden;
+.section-title span{
+  font-size:10px;
+  color:var(--muted);
+}
+.preview{
   position:relative;
-  min-height:220px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.preview canvas {
-  display:block;
   width:100%;
-  height:auto;
+  aspect-ratio:16/9;
+  background:#090a0c;
+  border-radius:11px;
+  overflow:hidden;
+  border:1px solid #30323a;
+  touch-action:pan-y;
 }
-#originalCanvas {position:relative}
-#gradedCanvas {
+.preview canvas{
   position:absolute;
   inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+#originalCanvas{z-index:1}
+#gradedCanvas{
+  z-index:2;
   clip-path:inset(0 0 0 50%);
 }
-.placeholder {
-  color:var(--muted);
-  text-align:center;
-  padding:55px 20px;
-  font-size:13px;
-  line-height:1.8;
+.compare-line{
+  position:absolute;
+  z-index:4;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:2px;
+  background:white;
+  transform:translateX(-50%);
+  pointer-events:none;
+  box-shadow:0 0 8px #0008;
 }
-.compare-control {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-top:14px;
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
-}
-.compare-control input {flex:1}
-input[type=range] {
-  width:100%;
-  accent-color:var(--accent);
-  cursor:pointer;
-}
-.compare-control input {max-width:100%}
-.histogram-wrap {
-  background:#101115;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:10px;
-}
-#histogram {
-  width:100%;
-  height:145px;
-  display:block;
-}
-.hist-legend {
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  margin-top:8px;
-  font-size:11px;
-  color:var(--muted);
-}
-.dot {
-  display:inline-block;
-  width:7px;
-  height:7px;
+.compare-knob{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:50%;
+  width:38px;
+  height:38px;
+  border:2px solid white;
+  background:#17191e;
   border-radius:50%;
-  margin-right:5px;
-}
-.red {background:#ff5555}
-.green {background:#50d58a}
-.blue {background:#579cff}
-.preset-group {margin-bottom:18px}
-.group-label {
-  font-size:11px;
-  color:var(--muted);
-  letter-spacing:1.3px;
-  margin-bottom:9px;
-}
-.preset-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
-.preset {
-  text-align:left;
-  padding:11px;
-  min-height:52px;
-  font-size:12px;
-}
-.preset small {
-  display:block;
-  color:var(--muted);
-  margin-top:4px;
-  font-size:10px;
-}
-.preset.active small {color:#333}
-.control {
-  margin-bottom:17px;
-}
-.control-head {
+  transform:translate(-50%,-50%);
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  margin-bottom:7px;
-  font-size:12px;
+  justify-content:center;
+  color:white;
+  font-size:15px;
+  box-shadow:0 2px 12px #0008;
+  pointer-events:none;
 }
-.control-head span:last-child {
-  color:var(--accent);
-  font-variant-numeric:tabular-nums;
+.compare-input{
+  position:absolute;
+  z-index:6;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:ew-resize;
+  margin:0;
 }
-.control input {margin:0}
-.control-row {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.image-label{
+  position:absolute;
+  z-index:3;
+  top:12px;
+  padding:6px 9px;
+  border-radius:5px;
+  background:#090a0ccc;
+  color:white;
+  font-size:9px;
+  letter-spacing:1.5px;
+  pointer-events:none;
 }
-.actions {
+.image-label.original{left:12px}
+.image-label.graded{right:12px}
+.empty-state{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:10px;
+  color:var(--muted);
+  z-index:8;
+  text-align:center;
+  padding:20px;
+  pointer-events:none;
+}
+.empty-state strong{
+  color:var(--text);
+  font-size:14px;
+}
+.empty-state small{font-size:11px}
+.upload-row{
   display:flex;
   flex-wrap:wrap;
   gap:9px;
+  margin-top:13px;
 }
-.actions button {flex:1}
-.export-select {
-  width:100%;
-  padding:11px;
+.btn{
+  border:1px solid var(--line);
   background:var(--panel2);
   color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin-bottom:12px;
-}
-.note {
-  color:var(--muted);
+  padding:10px 14px;
+  border-radius:8px;
   font-size:11px;
+  font-weight:650;
+  transition:.2s;
+}
+.btn:hover{
+  border-color:var(--accent);
+  color:var(--accent2);
+}
+.btn.primary{
+  background:var(--accent);
+  color:#17130f;
+  border-color:var(--accent);
+}
+.btn.primary:hover{background:var(--accent2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input[type=file]{display:none}
+.preset-group{margin-bottom:17px}
+.group-label{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:9px;
+}
+.preset-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.preset{
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--text);
+  text-align:left;
+  padding:10px 9px;
+  min-height:57px;
+  transition:.2s;
+}
+.preset strong{
+  display:block;
+  font-size:10px;
+  font-weight:650;
+}
+.preset small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:5px;
+}
+.preset.active{
+  border-color:var(--accent);
+  background:#30271e;
+}
+.preset.active strong{color:var(--accent2)}
+.control{margin-bottom:18px}
+.control:last-child{margin-bottom:0}
+.control-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:9px;
+}
+.control-head label{
+  font-size:11px;
+  color:#dedee2;
+}
+.control-head output{
+  font-size:10px;
+  color:var(--accent2);
+  font-variant-numeric:tabular-nums;
+}
+input[type=range]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  height:4px;
+  border-radius:10px;
+  background:#41434c;
+  outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;
+  -webkit-appearance:none;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--accent);
+  border:2px solid #fff;
+}
+input[type=range]::-moz-range-thumb{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+  border:2px solid #fff;
+}
+.histogram{
+  width:100%;
+  height:100px;
+  display:block;
+  background:#111318;
+  border-radius:8px;
+}
+.export-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+select{
+  width:100%;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:11px;
+  border-radius:8px;
+  font-size:11px;
+  outline:none;
+}
+.export-note{
+  font-size:10px;
+  color:var(--muted);
   line-height:1.6;
   margin-top:12px;
 }
-.status {
+.status{
+  font-size:10px;
   color:var(--muted);
-  font-size:11px;
   margin-top:10px;
-  min-height:16px;
+  min-height:14px;
 }
-footer {
-  text-align:center;
+footer{
+  margin-top:12px;
+  padding:23px 0 26px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.footer-brand{
+  font-size:10px;
+  letter-spacing:1.5px;
   color:var(--muted);
+}
+.instagram{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--accent);
+  text-decoration:none;
   font-size:11px;
-  padding:20px;
-  border-top:1px solid var(--border);
+  letter-spacing:.4px;
+  transition:.2s;
 }
-@media(max-width:850px) {
-  .layout {grid-template-columns:1fr}
-  main {width:92%;margin-top:20px}
+.instagram:hover{color:var(--accent2)}
+.instagram svg{
+  width:16px;
+  height:16px;
+  stroke:currentColor;
 }
-@media(max-width:480px) {
-  header {padding:17px 4%}
-  h1 {font-size:22px}
-  .panel {padding:14px}
-  .control-row {grid-template-columns:1fr}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .app{padding:18px 13px 0}
+}
+@media(max-width:420px){
+  .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{padding:13px}
+  .brand{font-size:15px}
+  .header-tag{font-size:9px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
+
 <header>
   <div>
-    <div class="logo">OPEN<span>COLOR</span> STUDIO</div>
-    <div class="version">CINEMATIC LUT WORKSPACE · 04.1</div>
+    <div class="brand">OPEN<span>COLOR</span></div>
+    <div class="version">CINEMATIC LUT STUDIO · 4.1</div>
   </div>
-  <div style="font-size:11px;color:var(--muted)">COLOR YOUR STORY.</div>
+  <div class="header-tag">COLOR LAB / 041</div>
 </header>
 
-<main>
-  <div class="topbar">
-    <div>
-      <h1>LUT Studio 4.1</h1>
-      <div class="subtitle">A cinematic colour grading workspace.</div>
-    </div>
-    <button id="resetAll" type="button">Reset all</button>
-  </div>
+<section class="intro">
+  <h1>Find your film look.</h1>
+  <p>Shape your images with cinematic colour, film-inspired presets and custom grading controls.</p>
+</section>
 
-  <section class="upload-area">
-    <div>
-      <strong style="font-size:13px">Your footage starts here.</strong>
-      <p>Upload an image to preview your colour grade.</p>
+<div class="layout">
+
+<main>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>Image preview</h2>
+      <span>BEFORE / AFTER</span>
     </div>
-    <label for="imageInput" class="primary" style="padding:11px 15px;border-radius:9px;cursor:pointer;font-size:12px">
-      + Upload image
-    </label>
-    <input id="imageInput" type="file" accept="image/*">
+
+    <div class="preview" id="preview">
+      <canvas id="originalCanvas"></canvas>
+      <canvas id="gradedCanvas"></canvas>
+
+      <div class="image-label original">ORIGINAL</div>
+      <div class="image-label graded">GRADED</div>
+
+      <div class="compare-line" id="compareLine"></div>
+      <div class="compare-knob" id="compareKnob">↔</div>
+
+      <input
+        type="range"
+        class="compare-input"
+        id="compareSlider"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Before and after comparison"
+      >
+
+      <div class="empty-state" id="emptyState">
+        <strong>Your image goes here</strong>
+        <small>Upload a photo to start colour grading</small>
+      </div>
+    </div>
+
+    <div class="upload-row">
+      <label class="btn primary" for="imageUpload">＋ Upload image</label>
+      <input type="file" id="imageUpload" accept="image/*">
+      <button class="btn" id="resetButton">Reset grading</button>
+      <button class="btn" id="downloadButton" disabled>Save preview</button>
+    </div>
+    <div class="status" id="imageStatus">No image loaded.</div>
   </section>
 
-  <div class="layout">
-    <section>
-      <div class="panel">
-        <div class="panel-title">Image preview</div>
-        <div class="preview" id="preview">
-          <div class="placeholder" id="placeholder">
-            <div style="font-size:32px;margin-bottom:10px">◈</div>
-            Upload an image to begin grading.<br>
-            JPG, PNG and WebP supported.
-          </div>
-          <canvas id="originalCanvas" style="display:none"></canvas>
-          <canvas id="gradedCanvas" style="display:none"></canvas>
-        </div>
-        <div class="compare-control">
-          <span>ORIGINAL</span>
-          <input type="range" id="compare" min="0" max="100" value="50">
-          <span>GRADED</span>
-        </div>
-      </div>
+  <section class="panel">
+    <div class="section-title">
+      <h2>RGB histogram</h2>
+      <span>IMAGE ANALYSIS</span>
+    </div>
+    <canvas id="histogram" class="histogram" width="600" height="150"></canvas>
+  </section>
 
-      <div class="panel">
-        <div class="panel-title">RGB histogram</div>
-        <div class="histogram-wrap">
-          <canvas id="histogram" width="600" height="180"></canvas>
-          <div class="hist-legend">
-            <span><i class="dot red"></i>Red</span>
-            <span><i class="dot green"></i>Green</span>
-            <span><i class="dot blue"></i>Blue</span>
-          </div>
-        </div>
-        <div class="note">Live RGB distribution of your graded preview. The horizontal axis represents dark to bright tones.</div>
-      </div>
+  <section class="panel">
+    <div class="section-title">
+      <h2>Film collection</h2>
+      <span>FILM INSPIRED</span>
+    </div>
+    <div class="preset-grid" id="filmPresets"></div>
+  </section>
 
-      <div class="panel">
-        <div class="panel-title">Export LUT</div>
-        <select id="lutSize" class="export-select">
-          <option value="17">17 × 17 × 17 · Lightweight</option>
-          <option value="33" selected>33 × 33 × 33 · Recommended</option>
-          <option value="65">65 × 65 × 65 · High resolution</option>
-        </select>
-        <button class="primary" id="exportCube" type="button" style="width:100%">Export .CUBE LUT</button>
-        <div class="note">The exported LUT contains the colour adjustments and selected preset. Film grain is preview-only and cannot be stored in a standard .cube LUT.</div>
-        <div class="status" id="status"></div>
-      </div>
-    </section>
+  <section class="panel">
+    <div class="section-title">
+      <h2>Creative collection</h2>
+      <span>MOOD / STYLE</span>
+    </div>
+    <div class="preset-grid" id="creativePresets"></div>
+  </section>
 
-    <aside>
-      <div class="panel">
-        <div class="panel-title">Film collection</div>
-        <div class="preset-group">
-          <div class="group-label">FILM EMULATIONS · INSPIRED LOOKS</div>
-          <div class="preset-grid" id="filmPresets"></div>
-        </div>
-        <div class="preset-group">
-          <div class="group-label">CREATIVE LOOKS</div>
-          <div class="preset-grid" id="creativePresets"></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Light & exposure</div>
-        <div class="control">
-          <div class="control-head"><label for="intensity">Look intensity</label><span id="intensityVal">100%</span></div>
-          <input id="intensity" type="range" min="0" max="100" value="100">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="exposure">Exposure</label><span id="exposureVal">0.0 EV</span></div>
-          <input id="exposure" type="range" min="-3" max="3" step="0.1" value="0">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="contrast">Contrast</label><span id="contrastVal">0</span></div>
-          <input id="contrast" type="range" min="-100" max="100" value="0">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="highlights">Highlights</label><span id="highlightsVal">0</span></div>
-          <input id="highlights" type="range" min="-100" max="100" value="0">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="shadows">Shadows</label><span id="shadowsVal">0</span></div>
-          <input id="shadows" type="range" min="-100" max="100" value="0">
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Colour adjustments</div>
-        <div class="control">
-          <div class="control-head"><label for="temperature">Temperature</label><span id="temperatureVal">0</span></div>
-          <input id="temperature" type="range" min="-100" max="100" value="0">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="tint">Tint</label><span id="tintVal">0</span></div>
-          <input id="tint" type="range" min="-100" max="100" value="0">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="saturation">Saturation</label><span id="saturationVal">0</span></div>
-          <input id="saturation" type="range" min="-100" max="100" value="0">
-        </div>
-        <div class="control">
-          <div class="control-head"><label for="warmth">Warmth</label><span id="warmthVal">0</span></div>
-          <input id="warmth" type="range" min="-100" max="100" value="0">
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Film character</div>
-        <div class="control">
-          <div class="control-head"><label for="grain">Film grain</label><span id="grainVal">0</span></div>
-          <input id="grain" type="range" min="0" max="100" value="0">
-        </div>
-        <div class="actions">
-          <button id="resetControls" type="button">Reset adjustments</button>
-        </div>
-        <div class="note">Grain is a preview effect. Exported LUTs do not contain grain.</div>
-      </div>
-    </aside>
-  </div>
 </main>
 
-<footer>OPENCOLOR STUDIO 4.1 · MADE FOR THE LOVE OF CINEMATIC COLOUR</footer>
+<aside>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>Colour controls</h2>
+      <span>MANUAL GRADE</span>
+    </div>
+
+    <div id="controls"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>Export LUT</h2>
+      <span>.CUBE FORMAT</span>
+    </div>
+
+    <div class="export-row">
+      <div>
+        <div class="group-label">LUT QUALITY</div>
+        <select id="lutSize">
+          <option value="17">17 × 17 × 17</option>
+          <option value="33" selected>33 × 33 × 33</option>
+          <option value="65">65 × 65 × 65</option>
+        </select>
+      </div>
+      <div>
+        <div class="group-label">FILE FORMAT</div>
+        <select disabled>
+          <option>.CUBE</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn primary" id="exportButton" style="width:100%;margin-top:13px">
+      Export .CUBE LUT
+    </button>
+
+    <div class="export-note">
+      Your LUT includes the selected preset and colour adjustments. Film grain is preview-only and cannot be stored in a standard .cube LUT.
+    </div>
+    <div class="status" id="exportStatus"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>About this studio</h2>
+    </div>
+    <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:0">
+      OpenColor Studio is a creative colour-grading playground for photographers and filmmakers. Film-inspired looks are artistic approximations, not calibrated film-stock emulations.
+    </p>
+  </section>
+
+</aside>
+</div>
+
+<footer>
+  <div class="footer-brand">OPENCOLOR STUDIO · VERSION 4.1</div>
+
+  <a class="instagram"
+     href="https://www.instagram.com/j3xx_/"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Visit Instagram @j3xx_">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
+    </svg>
+
+    @j3xx_
+  </a>
+</footer>
+
+</div>
 
 <script>
-(() => {
-"use strict";
-
 const $ = id => document.getElementById(id);
 
 const originalCanvas = $("originalCanvas");
 const gradedCanvas = $("gradedCanvas");
 const originalCtx = originalCanvas.getContext("2d", {willReadFrequently:true});
 const gradedCtx = gradedCanvas.getContext("2d", {willReadFrequently:true});
-const histogramCanvas = $("histogram");
-const histogramCtx = histogramCanvas.getContext("2d");
 
+let sourceImage = null;
 let originalData = null;
-let imageLoaded = false;
-let selectedPreset = "portra";
-let renderPending = false;
-
-const defaults = {
-  intensity:100,
-  exposure:0,
-  contrast:0,
-  highlights:0,
-  shadows:0,
-  temperature:0,
-  tint:0,
-  saturation:0,
-  warmth:0,
-  grain:0
-};
-
-let values = {...defaults};
+let currentPreset = "Portra 400";
+let comparePosition = 50;
+let renderTimer = null;
 
 const presets = {
-  portra: {
-    name:"Portra 400", group:"film",
-    description:"Soft warm film",
-    contrast:-10,saturation:-12,warmth:12,temperature:8,
-    highlights:-20,shadows:12,fade:0.035,
-    red:1.025,green:1.005,blue:0.965
+  "Portra 400":{
+    group:"film",description:"Soft warm portrait",
+    intensity:85,exposure:3,contrast:-8,saturation:-12,
+    highlights:-22,shadows:15,temperature:9,tint:3,warmth:8,grain:12,
+    fade:8,rolloff:12,r:1.035,g:1,b:.94
   },
-  ektar: {
-    name:"Ektar 100",group:"film",
-    description:"Vibrant colour",
-    contrast:18,saturation:20,warmth:3,
-    highlights:-8,shadows:-5,
-    red:1.025,green:1.02,blue:0.99
+  "Ektar 100":{
+    group:"film",description:"Rich vibrant colour",
+    intensity:90,exposure:1,contrast:18,saturation:20,
+    highlights:-8,shadows:3,temperature:3,tint:0,warmth:2,grain:5,
+    fade:0,rolloff:8,r:1.02,g:1.01,b:.96
   },
-  chrome: {
-    name:"Classic Chrome",group:"film",
-    description:"Muted documentary",
-    contrast:10,saturation:-25,warmth:-3,
-    highlights:-18,shadows:8,fade:0.025,
-    red:1.01,green:1.005,blue:0.98
+  "Classic Chrome":{
+    group:"film",description:"Muted documentary",
+    intensity:90,exposure:0,contrast:10,saturation:-24,
+    highlights:-18,shadows:-5,temperature:-3,tint:1,warmth:0,grain:8,
+    fade:5,rolloff:18,r:.98,g:1.01,b:1.04
   },
-  negative: {
-    name:"Classic Negative",group:"film",
-    description:"Retro colour shift",
-    contrast:16,saturation:-8,warmth:8,
-    highlights:-15,shadows:5,fade:0.025,
-    red:1.035,green:0.99,blue:0.95
+  "Classic Negative":{
+    group:"film",description:"Retro colour contrast",
+    intensity:90,exposure:-2,contrast:22,saturation:-5,
+    highlights:-20,shadows:-12,temperature:5,tint:5,warmth:7,grain:10,
+    fade:3,rolloff:20,r:1.06,g:.99,b:.93
   },
-  vision: {
-    name:"Vision3 250D",group:"film",
-    description:"Cinematic daylight",
-    contrast:-5,saturation:-8,warmth:5,
-    highlights:-25,shadows:10,fade:0.02,
-    red:1.015,green:1.01,blue:0.98
+  "Vision3 250D":{
+    group:"film",description:"Cinematic daylight",
+    intensity:90,exposure:2,contrast:8,saturation:-10,
+    highlights:-25,shadows:10,temperature:4,tint:1,warmth:4,grain:10,
+    fade:6,rolloff:25,r:1.025,g:1.005,b:.97
   },
-  teal: {
-    name:"Moody Teal",group:"creative",
-    description:"Cool cinematic",
-    contrast:18,saturation:8,temperature:-12,
-    highlights:-12,shadows:-8,
-    red:0.96,green:1.01,blue:1.06
+  "Moody Teal":{
+    group:"creative",description:"Cool cinematic mood",
+    intensity:100,exposure:-3,contrast:20,saturation:-8,
+    highlights:-20,shadows:-12,temperature:-12,tint:-5,warmth:-4,grain:10,
+    fade:3,rolloff:20,r:.91,g:1.02,b:1.12
   },
-  sunset: {
-    name:"Golden Sunset",group:"creative",
-    description:"Golden hour warmth",
-    contrast:8,saturation:12,warmth:24,temperature:20,
-    highlights:-18,shadows:8,
-    red:1.07,green:1.015,blue:0.91
+  "Golden Sunset":{
+    group:"creative",description:"Warm golden glow",
+    intensity:100,exposure:4,contrast:8,saturation:12,
+    highlights:-18,shadows:10,temperature:20,tint:5,warmth:18,grain:8,
+    fade:4,rolloff:20,r:1.12,g:1.03,b:.86
   },
-  vintage: {
-    name:"Vintage Film",group:"creative",
-    description:"Faded nostalgic",
-    contrast:-18,saturation:-20,warmth:10,
-    highlights:-12,shadows:18,fade:0.065,
-    red:1.035,green:1.01,blue:0.96
+  "Vintage Film":{
+    group:"creative",description:"Faded nostalgic look",
+    intensity:100,exposure:3,contrast:-12,saturation:-20,
+    highlights:-10,shadows:15,temperature:8,tint:2,warmth:8,grain:20,
+    fade:25,rolloff:12,r:1.05,g:1.01,b:.92
   },
-  forest: {
-    name:"Forest Mood",group:"creative",
-    description:"Earthy greens",
-    contrast:8,saturation:-5,temperature:-4,
-    highlights:-15,shadows:12,
-    red:0.97,green:1.045,blue:0.98
+  "Forest Mood":{
+    group:"creative",description:"Earthy green atmosphere",
+    intensity:100,exposure:-2,contrast:12,saturation:-12,
+    highlights:-18,shadows:8,temperature:-5,tint:-8,warmth:-3,grain:10,
+    fade:5,rolloff:18,r:.96,g:1.06,b:.94
   },
-  arctic: {
-    name:"Cold Arctic",group:"creative",
-    description:"Icy blue atmosphere",
-    contrast:12,saturation:-8,temperature:-24,
-    highlights:-10,shadows:5,
-    red:0.91,green:0.99,blue:1.09
+  "Cold Arctic":{
+    group:"creative",description:"Clean cool atmosphere",
+    intensity:100,exposure:2,contrast:10,saturation:-15,
+    highlights:-15,shadows:5,temperature:-20,tint:-3,warmth:-10,grain:4,
+    fade:2,rolloff:15,r:.90,g:.99,b:1.12
   },
-  desert: {
-    name:"Desert Dust",group:"creative",
-    description:"Warm dusty tones",
-    contrast:-8,saturation:-18,warmth:20,temperature:16,
-    highlights:-22,shadows:15,fade:0.04,
-    red:1.06,green:1.025,blue:0.92
+  "Desert Dust":{
+    group:"creative",description:"Warm dusty landscape",
+    intensity:100,exposure:4,contrast:-5,saturation:-22,
+    highlights:-15,shadows:12,temperature:15,tint:5,warmth:14,grain:14,
+    fade:15,rolloff:22,r:1.10,g:1.03,b:.88
   },
-  clean: {
-    name:"Clean Cinema",group:"creative",
-    description:"Balanced cinematic",
-    contrast:8,saturation:3,
-    highlights:-10,shadows:5,
-    red:1.01,green:1.005,blue:0.99
+  "Clean Cinema":{
+    group:"creative",description:"Balanced cinematic grade",
+    intensity:100,exposure:0,contrast:12,saturation:-4,
+    highlights:-15,shadows:8,temperature:2,tint:0,warmth:2,grain:3,
+    fade:2,rolloff:15,r:1.015,g:1,b:.99
   }
 };
 
-function buildPresets() {
-  for (const group of ["film","creative"]) {
-    const container = $(group === "film" ? "filmPresets" : "creativePresets");
-    Object.entries(presets)
-      .filter(([,p]) => p.group === group)
-      .forEach(([key,p]) => {
-        const button = document.createElement("button");
-        button.className = "preset" + (key === selectedPreset ? " active" : "");
-        button.type = "button";
-        button.dataset.preset = key;
-        button.innerHTML = `${p.name}<small>${p.description}</small>`;
-        button.addEventListener("click", () => selectPreset(key));
-        container.appendChild(button);
-      });
+const controls = [
+  {id:"intensity",label:"Intensity",min:0,max:100,default:100},
+  {id:"exposure",label:"Exposure",min:-50,max:50,default:0},
+  {id:"contrast",label:"Contrast",min:-50,max:50,default:0},
+  {id:"highlights",label:"Highlights",min:-50,max:50,default:0},
+  {id:"shadows",label:"Shadows",min:-50,max:50,default:0},
+  {id:"temperature",label:"Temperature",min:-50,max:50,default:0},
+  {id:"tint",label:"Tint",min:-50,max:50,default:0},
+  {id:"saturation",label:"Saturation",min:-50,max:50,default:0},
+  {id:"warmth",label:"Warmth",min:-50,max:50,default:0},
+  {id:"grain",label:"Film grain",min:0,max:40,default:0}
+];
+
+function buildPresets(){
+  for(const [name,preset] of Object.entries(presets)){
+    const button=document.createElement("button");
+    button.className="preset";
+    button.dataset.preset=name;
+    button.innerHTML=`<strong>${name}</strong><small>${preset.description}</small>`;
+    button.addEventListener("click",()=>selectPreset(name));
+    $(preset.group==="film"?"filmPresets":"creativePresets").appendChild(button);
   }
 }
 
-function selectPreset(key) {
-  selectedPreset = key;
-  document.querySelectorAll(".preset").forEach(button => {
-    button.classList.toggle("active", button.dataset.preset === key);
-  });
-  scheduleRender();
-}
+function buildControls(){
+  $("controls").innerHTML=controls.map(c=>`
+    <div class="control">
+      <div class="control-head">
+        <label for="${c.id}">${c.label}</label>
+        <output id="${c.id}Value">${c.default}</output>
+      </div>
+      <input type="range" id="${c.id}" min="${c.min}" max="${c.max}"
+        value="${c.default}" step="1">
+    </div>
+  `).join("");
 
-function presetParams() {
-  return presets[selectedPreset] || {};
-}
-
-const controlIds = Object.keys(defaults);
-
-function updateLabels() {
-  controlIds.forEach(id => {
-    const output = $(id + "Val");
-    if (!output) return;
-    const v = Number(values[id]);
-    if (id === "intensity") output.textContent = Math.round(v) + "%";
-    else if (id === "exposure") output.textContent = v.toFixed(1) + " EV";
-    else output.textContent = Math.round(v);
+  controls.forEach(c=>{
+    $(c.id).addEventListener("input",()=>{
+      $(c.id+"Value").textContent=$(c.id).value;
+      scheduleRender();
+    });
   });
 }
 
-function readControls() {
-  controlIds.forEach(id => {
-    values[id] = Number($(id).value);
+function selectPreset(name){
+  currentPreset=name;
+  const preset=presets[name];
+
+  controls.forEach(c=>{
+    const value=preset[c.id] ?? c.default;
+    $(c.id).value=value;
+    $(c.id+"Value").textContent=value;
   });
-  updateLabels();
-}
 
-function resetAdjustments() {
-  values = {...defaults};
-  controlIds.forEach(id => { $(id).value = defaults[id]; });
-  updateLabels();
-  scheduleRender();
-}
-
-function clamp(v) {
-  return Math.max(0,Math.min(1,v));
-}
-
-function transform(rgb, includeGrain=false, pixelIndex=0) {
-  let [r,g,b] = rgb;
-  const p = presetParams();
-
-  const intensity = values.intensity / 100;
-  const mix = (a,b,f) => a + (b-a)*f;
-
-  // Exposure
-  const exposureFactor = Math.pow(2,values.exposure);
-  r *= exposureFactor;
-  g *= exposureFactor;
-  b *= exposureFactor;
-
-  // Temperature and tint
-  const temp = values.temperature / 100;
-  const tint = values.tint / 100;
-  const warmth = values.warmth / 100;
-
-  r += temp * 0.105 + warmth * 0.06;
-  b -= temp * 0.105 + warmth * 0.06;
-  g -= tint * 0.075;
-
-  // Preset colour balance
-  r *= mix(1,p.red || 1,intensity);
-  g *= mix(1,p.green || 1,intensity);
-  b *= mix(1,p.blue || 1,intensity);
-
-  // Contrast
-  const contrast = (values.contrast + (p.contrast || 0) * intensity) / 100;
-  const contrastFactor = 1 + contrast * 0.85;
-  r = (r - 0.5) * contrastFactor + 0.5;
-  g = (g - 0.5) * contrastFactor + 0.5;
-  b = (b - 0.5) * contrastFactor + 0.5;
-
-  // Saturation
-  const luma = 0.2126*r + 0.7152*g + 0.0722*b;
-  const sat = 1 + (values.saturation + (p.saturation || 0) * intensity) / 100;
-  r = luma + (r-luma)*sat;
-  g = luma + (g-luma)*sat;
-  b = luma + (b-luma)*sat;
-
-  // Highlights and shadows
-  const lum = 0.2126*r + 0.7152*g + 0.0722*b;
-  const shadowWeight = Math.pow(1-clamp(lum),2);
-  const highlightWeight = Math.pow(clamp(lum),2);
-
-  const shadow = (values.shadows + (p.shadows || 0)*intensity) / 100;
-  const highlight = (values.highlights + (p.highlights || 0)*intensity) / 100;
-
-  const shadowLift = shadow * 0.20 * shadowWeight;
-  const highlightShift = highlight * 0.18 * highlightWeight;
-
-  r += shadowLift - highlightShift;
-  g += shadowLift - highlightShift;
-  b += shadowLift - highlightShift;
-
-  // Film fade and subtle rolloff
-  const fade = (p.fade || 0) * intensity;
-  r = r * (1-fade) + fade*0.55;
-  g = g * (1-fade) + fade*0.55;
-  b = b * (1-fade) + fade*0.55;
-
-  const roll = v => {
-    v = clamp(v);
-    return v / (1 + Math.max(0,v-0.78)*0.35);
-  };
-  r = roll(r);
-  g = roll(g);
-  b = roll(b);
-
-  // Blend preset result with original according to intensity.
-  // Manual controls remain active at all intensity settings.
-  // Grain is deliberately preview-only.
-  if (includeGrain && values.grain > 0) {
-    const noise = (Math.random() - 0.5) * values.grain / 100 * 0.12;
-    r += noise;
-    g += noise;
-    b += noise;
-  }
-
-  return [clamp(r),clamp(g),clamp(b)];
-}
-
-function scheduleRender() {
-  if (!imageLoaded || renderPending) return;
-  renderPending = true;
-  requestAnimationFrame(() => {
-    renderPending = false;
-    render();
+  document.querySelectorAll(".preset").forEach(button=>{
+    button.classList.toggle("active",button.dataset.preset===name);
   });
+
+  render();
 }
 
-function render() {
-  if (!originalData) return;
+function getSettings(){
+  const result={};
+  controls.forEach(c=>result[c.id]=Number($(c.id).value));
+  return result;
+}
 
-  const src = originalData.data;
-  const output = new ImageData(new Uint8ClampedArray(src.length), originalData.width, originalData.height);
-  const dst = output.data;
+function clamp(value,min=0,max=255){
+  return Math.max(min,Math.min(max,value));
+}
 
-  for (let i=0; i<src.length; i+=4) {
-    const rgb = transform([src[i]/255,src[i+1]/255,src[i+2]/255],true,i);
-    dst[i] = rgb[0]*255;
-    dst[i+1] = rgb[1]*255;
-    dst[i+2] = rgb[2]*255;
-    dst[i+3] = src[i+3];
+function transformPixel(r,g,b,settings,preset,includeGrain=false){
+  const s=settings;
+  const amount=s.intensity/100;
+
+  const original=[r,g,b];
+
+  let exposure=Math.pow(2,s.exposure/50);
+  r*=exposure;g*=exposure;b*=exposure;
+
+  const temperature=s.temperature/50;
+  const tint=s.tint/50;
+  const warmth=s.warmth/50;
+
+  r+=temperature*25+warmth*18+tint*5;
+  g+=tint*12+warmth*4;
+  b-=temperature*25+warmth*18+tint*5;
+
+  r*=preset.r;
+  g*=preset.g;
+  b*=preset.b;
+
+  const contrast=1+s.contrast/70;
+  r=(r-128)*contrast+128;
+  g=(g-128)*contrast+128;
+  b=(b-128)*contrast+128;
+
+  const luminance=.2126*r+.7152*g+.0722*b;
+  const saturation=1+s.saturation/60;
+
+  r=luminance+(r-luminance)*saturation;
+  g=luminance+(g-luminance)*saturation;
+  b=luminance+(b-luminance)*saturation;
+
+  const highlightFactor=Math.max(0,(luminance-110)/145);
+  const shadowFactor=Math.max(0,(145-luminance)/145);
+
+  const highlightAdjustment=s.highlights*.55*highlightFactor;
+  const shadowAdjustment=s.shadows*.55*shadowFactor;
+
+  r+=highlightAdjustment+shadowAdjustment;
+  g+=highlightAdjustment+shadowAdjustment;
+  b+=highlightAdjustment+shadowAdjustment;
+
+  const fade=preset.fade/100;
+  r=r*(1-fade)+fade*17;
+  g=g*(1-fade)+fade*16;
+  b=b*(1-fade)+fade*20;
+
+  const rolloff=preset.rolloff/100;
+  const roll=Math.max(0,(luminance-190)/65)*rolloff*22;
+  r-=roll*.9;
+  g-=roll;
+  b-=roll*1.1;
+
+  const graded=[
+    clamp(r),
+    clamp(g),
+    clamp(b)
+  ];
+
+  return original.map((v,i)=>clamp(v+(graded[i]-v)*amount));
+}
+
+function scheduleRender(){
+  clearTimeout(renderTimer);
+  renderTimer=setTimeout(render,20);
+}
+
+function render(){
+  if(!sourceImage||!originalData)return;
+
+  const preset=presets[currentPreset];
+  const settings=getSettings();
+
+  const output=gradedCtx.createImageData(
+    originalData.width,
+    originalData.height
+  );
+
+  const src=originalData.data;
+  const dst=output.data;
+  const grain=settings.grain;
+
+  for(let i=0;i<src.length;i+=4){
+    const pixel=transformPixel(
+      src[i],src[i+1],src[i+2],
+      settings,preset
+    );
+
+    let noise=0;
+    if(grain>0){
+      noise=(Math.random()-.5)*grain*1.8;
+    }
+
+    dst[i]=clamp(pixel[0]+noise);
+    dst[i+1]=clamp(pixel[1]+noise);
+    dst[i+2]=clamp(pixel[2]+noise);
+    dst[i+3]=src[i+3];
   }
 
   gradedCtx.putImageData(output,0,0);
-  drawHistogram(output);
+  drawHistogram();
+  updateCompare();
+  $("downloadButton").disabled=false;
 }
 
-function drawHistogram(imageData) {
-  const w = histogramCanvas.width;
-  const h = histogramCanvas.height;
-  const bins = [new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];
-  const data = imageData.data;
+function drawHistogram(){
+  const canvas=$("histogram");
+  const ctx=canvas.getContext("2d");
+  const width=canvas.width;
+  const height=canvas.height;
 
-  for (let i=0; i<data.length; i+=4) {
-    bins[0][data[i]]++;
-    bins[1][data[i+1]]++;
-    bins[2][data[i+2]]++;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle="#111318";
+  ctx.fillRect(0,0,width,height);
+
+  if(!originalData)return;
+
+  const bins=[new Array(64).fill(0),new Array(64).fill(0),new Array(64).fill(0)];
+  const data=gradedCtx.getImageData(
+    0,0,gradedCanvas.width,gradedCanvas.height
+  ).data;
+
+  for(let i=0;i<data.length;i+=4){
+    bins[0][Math.min(63,Math.floor(data[i]/4))]++;
+    bins[1][Math.min(63,Math.floor(data[i+1]/4))]++;
+    bins[2][Math.min(63,Math.floor(data[i+2]/4))]++;
   }
 
-  const max = Math.max(1,...bins.map(channel => Math.max(...channel)));
-  histogramCtx.clearRect(0,0,w,h);
-  histogramCtx.fillStyle = "#101115";
-  histogramCtx.fillRect(0,0,w,h);
+  const max=Math.max(1,...bins.flat());
 
-  histogramCtx.strokeStyle = "#30333b";
-  histogramCtx.lineWidth = 1;
-  for (let i=1;i<4;i++) {
-    const y = h*i/4;
-    histogramCtx.beginPath();
-    histogramCtx.moveTo(0,y);
-    histogramCtx.lineTo(w,y);
-    histogramCtx.stroke();
+  ctx.strokeStyle="#30323a";
+  ctx.lineWidth=1;
+
+  for(let i=1;i<4;i++){
+    ctx.beginPath();
+    ctx.moveTo(0,height*i/4);
+    ctx.lineTo(width,height*i/4);
+    ctx.stroke();
   }
 
-  const colors = [
-    "rgba(255,75,75,.7)",
-    "rgba(70,220,135,.7)",
-    "rgba(80,145,255,.7)"
-  ];
+  const colors=["#f16b6b","#65c98c","#6d9df2"];
 
-  bins.forEach((channel,index) => {
-    histogramCtx.beginPath();
-    histogramCtx.moveTo(0,h);
-    channel.forEach((count,i) => {
-      const x = i/255*w;
-      const y = h - (Math.log1p(count)/Math.log1p(max))*h*0.9;
-      histogramCtx.lineTo(x,y);
+  bins.forEach((bin,index)=>{
+    ctx.beginPath();
+    ctx.strokeStyle=colors[index];
+    ctx.lineWidth=1.7;
+
+    bin.forEach((value,i)=>{
+      const x=i/63*width;
+      const y=height-(value/max)*(height-8);
+      if(i===0)ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
     });
-    histogramCtx.lineTo(w,h);
-    histogramCtx.closePath();
-    histogramCtx.fillStyle = colors[index];
-    histogramCtx.fill();
+
+    ctx.stroke();
   });
 }
 
-function drawEmptyHistogram() {
-  const w = histogramCanvas.width;
-  const h = histogramCanvas.height;
-  histogramCtx.clearRect(0,0,w,h);
-  histogramCtx.fillStyle = "#101115";
-  histogramCtx.fillRect(0,0,w,h);
-  histogramCtx.strokeStyle = "#30333b";
-  for (let i=1;i<4;i++) {
-    histogramCtx.beginPath();
-    histogramCtx.moveTo(0,h*i/4);
-    histogramCtx.lineTo(w,h*i/4);
-    histogramCtx.stroke();
-  }
+function updateCompare(){
+  const position=comparePosition;
+  $("gradedCanvas").style.clipPath=
+    `inset(0 0 0 ${position}%)`;
+  $("compareLine").style.left=position+"%";
+  $("compareKnob").style.left=position+"%";
 }
 
-function setupPreview(image) {
-  const maxDimension = 1400;
-  let width = image.naturalWidth;
-  let height = image.naturalHeight;
-  const scale = Math.min(1,maxDimension/Math.max(width,height));
-  width = Math.max(1,Math.round(width*scale));
-  height = Math.max(1,Math.round(height*scale));
-
-  originalCanvas.width = gradedCanvas.width = width;
-  originalCanvas.height = gradedCanvas.height = height;
-
-  originalCtx.clearRect(0,0,width,height);
-  originalCtx.drawImage(image,0,0,width,height);
-
-  originalData = originalCtx.getImageData(0,0,width,height);
-  gradedCtx.putImageData(originalData,0,0);
-
-  $("placeholder").style.display = "none";
-  originalCanvas.style.display = "block";
-  gradedCanvas.style.display = "block";
-
-  imageLoaded = true;
+$("compareSlider").addEventListener("input",e=>{
+  comparePosition=Number(e.target.value);
   updateCompare();
-  scheduleRender();
-}
+});
 
-function updateCompare() {
-  const split = Number($("compare").value);
-  gradedCanvas.style.clipPath = `inset(0 0 0 ${split}%)`;
-}
+$("imageUpload").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(!file)return;
 
-$("imageInput").addEventListener("change",event => {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    $("status").textContent = "Please select a valid image file.";
+  if(!file.type.startsWith("image/")){
+    $("imageStatus").textContent="Please choose an image file.";
     return;
   }
 
-  const url = URL.createObjectURL(file);
-  const image = new Image();
+  const url=URL.createObjectURL(file);
+  const image=new Image();
 
-  image.onload = () => {
-    setupPreview(image);
+  image.onload=()=>{
+    const maxDimension=1400;
+    const scale=Math.min(
+      1,maxDimension/Math.max(image.width,image.height)
+    );
+
+    const width=Math.round(image.width*scale);
+    const height=Math.round(image.height*scale);
+
+    originalCanvas.width=gradedCanvas.width=width;
+    originalCanvas.height=gradedCanvas.height=height;
+
+    originalCtx.drawImage(image,0,0,width,height);
+
+    originalData=originalCtx.getImageData(0,0,width,height);
+    sourceImage=image;
+
+    $("emptyState").style.display="none";
+    $("imageStatus").textContent=
+      `${file.name} · ${width} × ${height}`;
+
+    render();
+
     URL.revokeObjectURL(url);
-    $("status").textContent = "Image loaded successfully.";
   };
 
-  image.onerror = () => {
+  image.onerror=()=>{
+    $("imageStatus").textContent="Could not load this image.";
     URL.revokeObjectURL(url);
-    $("status").textContent = "Could not load this image.";
   };
 
-  image.src = url;
+  image.src=url;
 });
 
-$("compare").addEventListener("input",updateCompare);
-
-controlIds.forEach(id => {
-  $(id).addEventListener("input",() => {
-    readControls();
-    scheduleRender();
+$("resetButton").addEventListener("click",()=>{
+  selectPreset("Clean Cinema");
+  controls.forEach(c=>{
+    $(c.id).value=c.default;
+    $(c.id+"Value").textContent=c.default;
   });
+  currentPreset="Clean Cinema";
+  render();
 });
 
-$("resetControls").addEventListener("click",resetAdjustments);
+$("downloadButton").addEventListener("click",()=>{
+  if(!sourceImage)return;
 
-$("resetAll").addEventListener("click",() => {
-  resetAdjustments();
-  selectPreset("portra");
-  $("compare").value = 50;
-  updateCompare();
+  const link=document.createElement("a");
+  link.download="opencolor-graded.jpg";
+  link.href=gradedCanvas.toDataURL("image/jpeg",.95);
+  link.click();
 });
 
-function exportCube() {
-  const size = Number($("lutSize").value);
-  const p = presetParams();
+function getLUTColor(r,g,b){
+  const settings=getSettings();
+  const preset=presets[currentPreset];
 
-  let cube = "";
-  cube += `TITLE "OpenColor Studio 4.1 - ${p.name}"\n`;
-  cube += `# Creative film-inspired colour grade\n`;
-  cube += `# Grain is not included in standard LUT export\n`;
-  cube += `LUT_3D_SIZE ${size}\n`;
-  cube += `DOMAIN_MIN 0.0 0.0 0.0\n`;
-  cube += `DOMAIN_MAX 1.0 1.0 1.0\n`;
+  const result=transformPixel(
+    r*255,g*255,b*255,
+    settings,preset,false
+  );
 
-  for (let b=0;b<size;b++) {
-    for (let g=0;g<size;g++) {
-      for (let r=0;r<size;r++) {
-        const rgb = transform([
-          r/(size-1),
-          g/(size-1),
-          b/(size-1)
-        ],false);
+  return result.map(v=>v/255);
+}
 
-        cube += `${rgb[0].toFixed(6)} ${rgb[1].toFixed(6)} ${rgb[2].toFixed(6)}\n`;
+function exportCube(){
+  const size=Number($("lutSize").value);
+  const lines=[];
+
+  lines.push(`# OpenColor Studio 4.1`);
+  lines.push(`# Preset: ${currentPreset}`);
+  lines.push(`# Creative LUT export`);
+  lines.push(`TITLE "${currentPreset} - OpenColor"`);
+  lines.push(`LUT_3D_SIZE ${size}`);
+  lines.push(`DOMAIN_MIN 0.0 0.0 0.0`);
+  lines.push(`DOMAIN_MAX 1.0 1.0 1.0`);
+
+  for(let blue=0;blue<size;blue++){
+    for(let green=0;green<size;green++){
+      for(let red=0;red<size;red++){
+        const r=red/(size-1);
+        const g=green/(size-1);
+        const b=blue/(size-1);
+
+        const color=getLUTColor(r,g,b);
+
+        lines.push(
+          color.map(v=>v.toFixed(6)).join(" ")
+        );
       }
     }
   }
 
-  const blob = new Blob([cube],{type:"text/plain"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `OpenColor_${p.name.replace(/[^a-z0-9]/gi,"_")}_${size}.cube`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  const blob=new Blob([lines.join("\n")],{
+    type:"text/plain"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  const safeName=currentPreset
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-");
+
+  link.href=url;
+  link.download=`opencolor-${safeName}-${size}.cube`;
+  link.click();
+
   URL.revokeObjectURL(url);
 
-  $("status").textContent = `Exported ${size}³ LUT successfully.`;
+  $("exportStatus").textContent=
+    `Exported ${size}³ LUT successfully.`;
 }
 
-$("exportCube").addEventListener("click",exportCube);
+$("exportButton").addEventListener("click",exportCube);
 
 buildPresets();
-readControls();
-drawEmptyHistogram();
-})();
+buildControls();
+selectPreset("Portra 400");
+drawHistogram();
+updateCompare();
 </script>
 </body>
 </html>
