@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenColor Toolkit</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101114;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  padding: 24px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #a5a5a5;
+  margin-bottom: 30px;
+}
+
+select, button {
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #444;
+  background: #22242a;
+  color: white;
+  font-size: 15px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button {
+  background: #d4a373;
+  color: #171717;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.swatch {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #22242a;
+}
+
+.color {
+  height: 125px;
+}
+
+.hex {
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.copy {
+  margin-top: 7px;
+  padding: 8px;
+  font-size: 12px;
+  background: #34363d;
+  color: white;
+}
+
+footer {
+  margin-top: 40px;
+  color: #777;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media(max-width: 550px) {
+  .palette {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>OpenColor Toolkit</h1>
+
+<p class="subtitle">
+Cinematic color inspiration for filmmakers.
+</p>
+
+<h3>Choose your cinematic mood</h3>
+
+<select id="mood">
+<option value="forest">Moody Teal Forest</option>
+<option value="sunset">Golden Sunset</option>
+<option value="film">Vintage Film</option>
+<option value="arctic">Cold Arctic</option>
+<option value="earth">Earthy Documentary</option>
+</select>
+
+<button onclick="generatePalette()">
+Generate Color Palette
+</button>
+
+<div id="palette" class="palette"></div>
+
+<footer>
+OpenColor Toolkit · Open-source project
+</footer>
+
+</div>
+
+<script>
+const palettes = {
+forest: ["#142B2A","#254C46","#55776A","#A6A58C","#D4C6A1"],
+sunset: ["#402C3B","#914F46","#D17A50","#E7B46A","#F3D9A0"],
+film: ["#302D27","#625849","#8D8066","#B5A184","#D5C6A7"],
+arctic: ["#142A3B","#31536B","#658A9C","#A9C5CC","#E0E8E8"],
+earth: ["#30291F","#66513A","#968064","#B8A486","#D8CCB2"]
+};
+
+function generatePalette() {
+  const mood = document.getElementById("mood").value;
+  const colors = palettes[mood];
+  const container = document.getElementById("palette");
+
+  container.innerHTML = "";
+
+  colors.forEach(color => {
+    const swatch = document.createElement("div");
+    swatch.className = "swatch";
+
+    swatch.innerHTML = `
+      <div class="color" style="background:${color}"></div>
+      <div class="hex">${color}</div>
+      <button class="copy" onclick="copyColor('${color}')">
+        Copy HEX
+      </button>
+    `;
+
+    container.appendChild(swatch);
+  });
+}
+
+function copyColor(color) {
+  navigator.clipboard.writeText(color);
+  alert(color + " copied!");
+}
+
+generatePalette();
+</script>
+
+</body>
+</html>
