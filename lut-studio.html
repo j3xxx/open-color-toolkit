@@ -49,8 +49,47 @@ width:2px;background:white;transform:translateX(-50%);pointer-events:none}
 .compare-knob{position:absolute;z-index:5;left:50%;top:50%;width:38px;height:38px;
 border:2px solid white;background:#17191e;border-radius:50%;
 transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
-.compare-input{position:absolute;z-index:6;inset:0;width:100%;height:100%;
-opacity:0;cursor:ew-resize;margin:0}
+.compare-input{
+  position:absolute;
+  z-index:10;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0.001;
+  cursor:ew-resize;
+  appearance:none;
+  -webkit-appearance:none;
+  background:transparent;
+  touch-action:pan-y;
+}
+
+.compare-input::-webkit-slider-runnable-track{
+  width:100%;
+  height:100%;
+  background:transparent;
+}
+
+.compare-input::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:36px;
+  height:100%;
+  background:transparent;
+  border:0;
+}
+
+.compare-input::-moz-range-track{
+  width:100%;
+  height:100%;
+  background:transparent;
+}
+
+.compare-input::-moz-range-thumb{
+  width:36px;
+  height:100%;
+  background:transparent;
+  border:0;
+}
 .image-label{position:absolute;z-index:3;top:11px;padding:6px 8px;
 border-radius:5px;background:#090a0ccc;color:white;font-size:9px;
 letter-spacing:1.3px;pointer-events:none}
@@ -379,7 +418,39 @@ $("gradedCanvas").style.clipPath=`inset(0 0 0 ${comparePosition}%)`;
 $("compareLine").style.left=comparePosition+"%";
 $("compareKnob").style.left=comparePosition+"%";
 }
-$("compareSlider").addEventListener("input",e=>{comparePosition=+e.target.value;updateCompare()});
+const compareSlider=$("compareSlider");
+const preview=document.querySelector(".preview");
+
+function moveCompare(e){
+  const rect=preview.getBoundingClientRect();
+  const x=Math.max(0,Math.min(rect.width,e.clientX-rect.left));
+  comparePosition=(x/rect.width)*100;
+  compareSlider.value=comparePosition;
+  updateCompare();
+}
+
+preview.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse" && e.button!==0)return;
+  preview.setPointerCapture(e.pointerId);
+  moveCompare(e);
+});
+
+preview.addEventListener("pointermove",e=>{
+  if(preview.hasPointerCapture(e.pointerId)){
+    moveCompare(e);
+  }
+});
+
+preview.addEventListener("pointerup",e=>{
+  if(preview.hasPointerCapture(e.pointerId)){
+    preview.releasePointerCapture(e.pointerId);
+  }
+});
+
+compareSlider.addEventListener("input",e=>{
+  comparePosition=Number(e.target.value);
+  updateCompare();
+});
 
 $("imageUpload").addEventListener("change",e=>{
 const file=e.target.files[0];if(!file)return;
